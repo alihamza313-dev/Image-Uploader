@@ -1,0 +1,43 @@
+{% extends "dashboard_layout.html" %}
+{% block title %}Published · Darkroom{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <div class="page-eyebrow">Contact sheet</div>
+    <h1 class="page-title">Published</h1>
+    <p class="page-subtitle">Everything you've made public, newest first.</p>
+</div>
+
+{% if uploaded %}
+<div class="alert alert-success" data-autodismiss>Photo published.</div>
+{% endif %}
+
+{% if posts %}
+<div class="frame-grid">
+    {% for post in posts %}
+    <div class="frame-card">
+        <div class="frame-media" onclick="openLightbox(this)">
+            <img src="/uploads/{{ post.file_name }}" alt="{{ post.caption }}">
+            <span class="frame-number">{{ "%03d"|format(loop.index) }}</span>
+            <span class="badge badge-published">Published</span>
+        </div>
+        <div class="frame-body">
+            <div class="frame-caption">{{ post.caption }}</div>
+            <div class="frame-meta">{{ post.created_at.strftime('%d %b %Y, %I:%M %p') }}</div>
+            <div class="frame-actions">
+                <button type="button" class="btn btn-danger" onclick="deletePost('{{ post.id }}', this.closest('.frame-card'))">Delete</button>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="9" cy="9" r="2"></circle><path d="M21 15l-5-5L5 21"></path></svg>
+    <h3>No exposures yet</h3>
+    <p>Photos you publish will show up here. Upload one to get started.</p>
+</div>
+{% endif %}
+
+{% endblock %}

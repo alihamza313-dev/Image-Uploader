@@ -1,0 +1,43 @@
+{% extends "auth_layout.html" %}
+{% block title %}Sign in · Darkroom{% endblock %}
+
+{% block content %}
+
+<div class="auth-brand">
+    <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#f4efe4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="4"></circle><path d="M3 8h3l2-3h8l2 3h3v11H3z"></path></svg>
+    </span>
+</div>
+
+<div class="auth-heading">
+    <h1>Darkroom</h1>
+    <p>Sign in to get back to your library.</p>
+</div>
+
+{% if registered %}
+<div class="alert alert-success">Account created. Sign in to continue.</div>
+{% endif %}
+
+{% if error %}
+<div class="alert alert-error">{{ error }}</div>
+{% endif %}
+
+<form action="/login" method="post" novalidate>
+    <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" value="{{ email or '' }}" required>
+    </div>
+
+    <div class="field">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="••••••••" required>
+    </div>
+
+    <button type="submit" class="btn btn-primary btn-block">Sign in</button>
+</form>
+
+<div class="auth-foot">
+    New here? <a href="/register">Create an account</a>
+</div>
+
+{% endblock %}

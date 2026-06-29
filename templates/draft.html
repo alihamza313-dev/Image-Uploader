@@ -1,0 +1,47 @@
+{% extends "dashboard_layout.html" %}
+{% block title %}Drafts · Darkroom{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <div class="page-eyebrow">Negatives</div>
+    <h1 class="page-title">Drafts</h1>
+    <p class="page-subtitle">Not developed yet — publish when you're ready.</p>
+</div>
+
+{% if saved %}
+<div class="alert alert-success" data-autodismiss>Saved as draft.</div>
+{% endif %}
+
+{% if posts %}
+<div class="frame-grid">
+    {% for post in posts %}
+    <div class="frame-card">
+        <div class="frame-media" onclick="openLightbox(this)">
+            <img src="/uploads/{{ post.file_name }}" alt="{{ post.caption }}">
+            <span class="frame-number">{{ "%03d"|format(loop.index) }}</span>
+            <span class="badge badge-draft">Draft</span>
+        </div>
+        <div class="frame-body">
+            <div class="frame-caption">{{ post.caption }}</div>
+            <div class="frame-meta">{{ post.created_at.strftime('%d %b %Y, %I:%M %p') }}</div>
+            <div class="frame-actions">
+                <form action="/upload-to-publish" method="post">
+                    <input type="hidden" name="post_id" value="{{ post.id }}">
+                    <button type="submit" class="btn btn-primary">Publish</button>
+                </form>
+                <button type="button" class="btn btn-danger" onclick="deletePost('{{ post.id }}', this.closest('.frame-card'))">Delete</button>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+    <h3>No drafts</h3>
+    <p>Save a photo as a draft from the upload page and it'll wait here until you publish it.</p>
+</div>
+{% endif %}
+
+{% endblock %}

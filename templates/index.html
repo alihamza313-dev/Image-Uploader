@@ -1,0 +1,46 @@
+{% extends "dashboard_layout.html" %}
+{% block title %}Upload · Darkroom{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <div class="page-eyebrow">New exposure</div>
+    <h1 class="page-title">Upload a photo</h1>
+    <p class="page-subtitle">Publish it straight to your library, or save it as a draft to come back to later.</p>
+</div>
+
+<div class="upload-layout">
+
+    {% if error %}
+    <div class="alert alert-error">
+        {% if error.caption %}{{ error.caption }}{% endif %}
+        {% if error.file %}{% if error.caption %}<br>{% endif %}{{ error.file }}{% endif %}
+    </div>
+    {% endif %}
+
+    <form action="/upload" method="post" enctype="multipart/form-data">
+
+        <div class="dropzone">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M12 4l-4 4M12 4l4 4"></path><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"></path></svg>
+            <div class="dropzone-title">Drop a photo here, or click to browse</div>
+            <div class="dropzone-hint">JPG, PNG or GIF</div>
+            <div class="dropzone-filename"></div>
+            <input type="file" name="file" accept="image/*">
+        </div>
+
+        <div class="field" style="margin-top: 22px;">
+            <label for="caption">Caption</label>
+            <textarea id="caption" name="caption" placeholder="Say something about this shot...">{{ caption or '' }}</textarea>
+        </div>
+
+        <div class="action-row">
+            <button type="submit" name="action" value="upload" class="btn btn-primary">Publish</button>
+            <button type="submit" name="action" value="draft" class="btn btn-secondary">Save as draft</button>
+            <button type="reset" class="btn btn-ghost">Clear</button>
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

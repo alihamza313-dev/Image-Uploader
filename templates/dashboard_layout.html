@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Darkroom{% endblock %}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="app-shell">
+
+    <div class="sidebar-overlay"></div>
+
+    <aside class="sidebar">
+        <div class="brand">
+            <span class="brand-mark">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="4"></circle><path d="M3 8h3l2-3h8l2 3h3v11H3z"></path></svg>
+            </span>
+            <span class="brand-name">Darkroom</span>
+        </div>
+
+        <nav class="nav-group">
+            <a class="nav-link {% if request.url.path == '/' %}active{% endif %}" href="/">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M12 4l-4 4M12 4l4 4"></path><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"></path></svg>
+                Upload
+            </a>
+            <a class="nav-link {% if request.url.path == '/gallery' %}active{% endif %}" href="/gallery">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg>
+                Published
+            </a>
+            <a class="nav-link {% if request.url.path == '/drafts' %}active{% endif %}" href="/drafts">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                Drafts
+            </a>
+        </nav>
+
+        <div class="sidebar-spacer"></div>
+
+        <div class="sidebar-footer">
+            <span class="user-chip">{{ user.name[0]|upper if user else "?" }}</span>
+            <div class="user-meta">
+                <span class="user-name">{{ user.name if user else "" }}</span>
+                <form class="signout-form" action="/logout" method="post">
+                    <button type="submit">Sign out</button>
+                </form>
+            </div>
+        </div>
+    </aside>
+
+    <div class="sprocket-rail"></div>
+
+    <main class="main">
+        <div class="topbar">
+            <button class="topbar-toggle" type="button" aria-label="Toggle menu">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            </button>
+            <span class="brand-name" style="font-size:16px;">Darkroom</span>
+        </div>
+
+        {% block content %}{% endblock %}
+    </main>
+
+</div>
+
+<div class="lightbox-overlay" id="lightbox-overlay">
+    <button type="button" class="lightbox-close" aria-label="Close" onclick="closeLightbox()">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+    </button>
+    <img class="lightbox-img" id="lightbox-img" src="" alt="">
+</div>
+
+<script src="/static/script.js"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

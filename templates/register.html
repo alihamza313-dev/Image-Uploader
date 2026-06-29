@@ -1,0 +1,49 @@
+{% extends "auth_layout.html" %}
+{% block title %}Create account · Darkroom{% endblock %}
+
+{% block content %}
+
+<div class="auth-brand">
+    <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#f4efe4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="4"></circle><path d="M3 8h3l2-3h8l2 3h3v11H3z"></path></svg>
+    </span>
+</div>
+
+<div class="auth-heading">
+    <h1>Create account</h1>
+    <p>Set up your own darkroom in a minute.</p>
+</div>
+
+{% if error %}
+<div class="alert alert-error">{{ error }}</div>
+{% endif %}
+
+<form action="/register" method="post" novalidate>
+    <div class="field">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" placeholder="Your name" value="{{ name or '' }}" required>
+    </div>
+
+    <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" value="{{ email or '' }}" required>
+    </div>
+
+    <div class="field">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="At least 6 characters" required>
+    </div>
+
+    <div class="field">
+        <label for="confirm_password">Confirm password</label>
+        <input type="password" id="confirm_password" name="confirm_password" placeholder="••••••••" required>
+    </div>
+
+    <button type="submit" class="btn btn-primary btn-block">Create account</button>
+</form>
+
+<div class="auth-foot">
+    Already have an account? <a href="/login">Sign in</a>
+</div>
+
+{% endblock %}
